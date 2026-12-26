@@ -8,20 +8,27 @@ Assigning the closest available unit is a simple dispatch strategy, but availabi
 
 The fleet model stores vehicle locations and availability and responds to assignment and release requests. The independent optimizer reserves one eligible vehicle per request, picks the smallest geometric distance and totals the unoccupied approach distance.
 
+### Assignment and release events
+
+The dispatcher updates model availability on a release; a request is assigned only if a free vehicle exists.
+
 ```mermaid
 flowchart TD
-    A["Vehicle positions and dispatch events"]
-    B["Replay availability and assignment"]
-    C["Choose nearest free vehicle"]
-    D["Dispatch and reservation report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Vehicle coordinates and availability"] --> B{"Next dispatch event?"}
+    B -->|No| L["Report assignments, occupied set and distance"]
+    B -->|Yes| C{"Event type"}
+    C -->|Release| D["Validate vehicle and update its position"]
+    D --> E["Remove reservation"]
+    E --> B
+    C -->|Assign| F["Find unreserved vehicles"]
+    F --> G{"Any available candidates?"}
+    G -->|No| H["Record unassigned request"]
+    H --> B
+    G -->|Yes| I["Choose minimum geometric distance"]
+    I --> J["Reserve vehicle for request"]
+    J --> K["Add approach distance and record assignment"]
+    K --> B
 ```
-
-The two branches use the same input. `dispatch_optimizer.py` contributes its own findings to the report assembled by `dispatch_session.py`, so the results can be inspected side by side.
 
 ## Getting started
 
