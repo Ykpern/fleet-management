@@ -1,0 +1,54 @@
+{
+  "vehicles": {
+    "v1": [
+      0,
+      0
+    ],
+    "v2": [
+      5,
+      5
+    ]
+  },
+  "events": [
+    {
+      "action": "assign",
+      "request": "a",
+      "destination": [
+        4,
+        4
+      ]
+    },
+    {
+      "action": "assign",
+      "request": "b",
+      "destination": [
+        0,
+        0
+      ]
+    },
+    {
+      "action": "assign",
+      "request": "c",
+      "destination": [
+        1,
+        1
+      ]
+    },
+    {
+      "action": "release",
+      "vehicle": "v2",
+      "position": [
+        2,
+        2
+      ]
+    },
+    {
+      "action": "assign",
+      "request": "d",
+      "destination": [
+        2,
+        3
+      ]
+    }
+  ]
+}
